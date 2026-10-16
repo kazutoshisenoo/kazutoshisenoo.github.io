@@ -41,6 +41,7 @@
                     <li><a href="#contact" class="btn-nav">お問い合わせ</a></li>
                 </ul>
             </nav>
+            <div class="menu-overlay" id="menuOverlay" aria-hidden="true"></div>
         </div>
     </header>
 
@@ -158,7 +159,12 @@
                         </div>
                         <div class="about-item">
                             <dt>連絡先</dt>
-                            <dd><a href="tel:050-8893-6091">050-8893-6091</a></dd>
+                            <dd>
+                                <a href="tel:050-8893-6091" class="about-tel-link">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                                    050-8893-6091
+                                </a>
+                            </dd>
                         </div>
                         <div class="about-item">
                             <dt>所属人数</dt>
@@ -189,13 +195,13 @@
                             <li>趣味：サーフィン、バイク、ワイン、旅行、ジム、サウナなど / 大の犬好き</li>
                         </ul>
                         <div class="message-body">
-                            <p>私が前職で痛感したのは、<br>「建築士事務所が技術の話ばかりで、<br>ほとんど施主のサポートをしてくれない」<br>ということでした。</p>
-                            <p>これでは一般の初心者の方は、<br>疑問や不安、もどかしい気持ちでいっぱいなのではないか。</p>
-                            <p>一級建築士としての経験を活かし、<br>技術だけじゃなくて、本当の意味で施主様をサポートできないか。</p>
+                            <p>私が前職で痛感したのは、<br class="pc-only">「建築士事務所が技術の話ばかりで、<br class="pc-only">ほとんど施主のサポートをしてくれない」<br class="pc-only">ということでした。</p>
+                            <p>これでは一般の初心者の方は、<br class="pc-only">疑問や不安、もどかしい気持ちでいっぱいなのではないか。</p>
+                            <p>一級建築士としての経験を活かし、<br class="pc-only">技術だけじゃなくて、本当の意味で施主様をサポートできないか。</p>
                             <p>そのような思いから、この事務所を立ち上げました。</p>
                             <p>当事務所に所属するのは全員が経験豊富な一級建築士です。</p>
-                            <p>技術はもちろんですが、<br>何よりもお客様の気持ちに寄り添ってサポートをすることを<br>強みにしています。</p>
-                            <p>不安や疑問がたくさんで、どこから手をつけていいかもわからない、<br>そんなお客様の夢を実現する力になれたら非常に嬉しいです。</p>
+                            <p>技術はもちろんですが、<br class="pc-only">何よりもお客様の気持ちに寄り添ってサポートをすることを<br class="pc-only">強みにしています。</p>
+                            <p>不安や疑問がたくさんで、どこから手をつけていいかもわからない、<br class="pc-only">そんなお客様の夢を実現する力になれたら非常に嬉しいです。</p>
                         </div>
                     </div>
                 </div>
@@ -244,6 +250,14 @@
             <p>&copy; 2025 妹尾和俊一級建築士事務所. All Rights Reserved.</p>
         </div>
     </footer>
+
+    <!-- スマホ専用 固定フッターCTAバー -->
+    <div class="mobile-fixed-cta" id="mobileFixedCta">
+        <a href="#contact" class="fixed-cta-btn cta-contact">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+            <span>お問い合わせ・ご相談はこちら</span>
+        </a>
+    </div>
 
     <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
     <script src="script.js"></script>

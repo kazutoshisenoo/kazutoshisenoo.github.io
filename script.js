@@ -8,36 +8,74 @@ const EMAILJS_SERVICE_ID = '';  // 例: 'service_xxxxxxx'
 const EMAILJS_TEMPLATE_ID = ''; // 例: 'template_xxxxxxx'
 
 document.addEventListener('DOMContentLoaded', function () {
-    // Mobile Menu Toggle
+    // Mobile Menu & Overlay Controls
     const menuBtn = document.querySelector('.mobile-menu-btn');
     const nav = document.querySelector('#nav');
+    const menuOverlay = document.querySelector('#menuOverlay');
     const navLinks = document.querySelectorAll('#nav a');
 
-    menuBtn.addEventListener('click', function () {
-        menuBtn.classList.toggle('active');
-        nav.classList.toggle('active');
+    function openMenu() {
+        if (!menuBtn || !nav) return;
+        menuBtn.classList.add('active');
+        menuBtn.setAttribute('aria-expanded', 'true');
+        nav.classList.add('active');
+        if (menuOverlay) menuOverlay.classList.add('active');
+        document.body.classList.add('menu-open');
+    }
+
+    function closeMenu() {
+        if (!menuBtn || !nav) return;
+        menuBtn.classList.remove('active');
+        menuBtn.setAttribute('aria-expanded', 'false');
+        nav.classList.remove('active');
+        if (menuOverlay) menuOverlay.classList.remove('active');
+        document.body.classList.remove('menu-open');
+    }
+
+    if (menuBtn) {
+        menuBtn.setAttribute('aria-expanded', 'false');
+        menuBtn.addEventListener('click', function () {
+            const isActive = menuBtn.classList.contains('active');
+            if (isActive) {
+                closeMenu();
+            } else {
+                openMenu();
+            }
+        });
+    }
+
+    if (menuOverlay) {
+        menuOverlay.addEventListener('click', closeMenu);
+    }
+
+    // Close menu when pressing Escape key
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && nav && nav.classList.contains('active')) {
+            closeMenu();
+        }
     });
 
     // Close menu when a link is clicked
     navLinks.forEach(link => {
         link.addEventListener('click', function () {
-            menuBtn.classList.remove('active');
-            nav.classList.remove('active');
+            closeMenu();
         });
     });
 
-    // Smooth Scrolling for Anchor Links
+    // Smooth Scrolling for Anchor Links (accounting for header height)
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
         anchor.addEventListener('click', function (e) {
-            e.preventDefault();
-
             const targetId = this.getAttribute('href');
             if (targetId === '#') return;
 
             const targetElement = document.querySelector(targetId);
             if (targetElement) {
-                // Adjust for fixed header
-                const headerHeight = document.querySelector('header').offsetHeight;
+                e.preventDefault();
+                closeMenu();
+
+                // Calculate dynamic offset based on current header height
+                const header = document.querySelector('header');
+                const headerHeight = header ? header.offsetHeight : 0;
                 const targetPosition = targetElement.getBoundingClientRect().top + window.scrollY - headerHeight;
 
                 window.scrollTo({
