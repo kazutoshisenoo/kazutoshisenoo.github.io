@@ -67,6 +67,17 @@ document.addEventListener('DOMContentLoaded', function () {
     }, { threshold: 0.12 });
     document.querySelectorAll('.fade-in-up').forEach(el => io.observe(el));
 
+    // ---------- 代表メッセージ「続きを読む」（スマホ） ----------
+    const moreBtn = document.querySelector('.more-btn');
+    const more = document.getElementById('messageMore');
+    if (moreBtn && more) {
+        moreBtn.addEventListener('click', () => {
+            const open = more.classList.toggle('open');
+            moreBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+            moreBtn.textContent = open ? '閉じる' : '続きを読む';
+        });
+    }
+
     // ---------- Contact form ----------
     const form = document.getElementById('contactForm');
     const status = document.getElementById('formStatus');
