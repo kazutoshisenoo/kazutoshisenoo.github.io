@@ -1,171 +1,109 @@
 // ==========================================
-// お問い合わせ自動返信機能の設定（EmailJSを使用する場合）
+// Archi Hack - script
+// お問い合わせは FormSubmit 経由で k.senoo@archihack.jp に届く
+// （初回送信時に FormSubmit から確認メールが届くので、リンクを押して有効化する）
 // ==========================================
-// 無料で自動返信メールを送信したい場合は、EmailJS（https://www.emailjs.com/）に登録し、
-// 以下の設定値を入力してください。設定されていない場合は、Formspreeへの送信のみが行われます。
-const EMAILJS_PUBLIC_KEY = '';  // 例: 'user_xxxxxxxxxxxxxx'
-const EMAILJS_SERVICE_ID = '';  // 例: 'service_xxxxxxx'
-const EMAILJS_TEMPLATE_ID = ''; // 例: 'template_xxxxxxx'
+const FORM_ENDPOINT = 'https://formsubmit.co/ajax/k.senoo@archihack.jp';
 
 document.addEventListener('DOMContentLoaded', function () {
-    // Mobile Menu & Overlay Controls
+    const header = document.getElementById('header');
     const menuBtn = document.querySelector('.mobile-menu-btn');
-    const nav = document.querySelector('#nav');
-    const menuOverlay = document.querySelector('#menuOverlay');
-    const navLinks = document.querySelectorAll('#nav a');
+    const nav = document.getElementById('nav');
+    const menuOverlay = document.getElementById('menuOverlay');
+    const mobileCta = document.getElementById('mobileFixedCta');
 
-    function openMenu() {
-        if (!menuBtn || !nav) return;
-        menuBtn.classList.add('active');
-        menuBtn.setAttribute('aria-expanded', 'true');
-        nav.classList.add('active');
-        if (menuOverlay) menuOverlay.classList.add('active');
-        document.body.classList.add('menu-open');
+    // ---------- Header / mobile CTA on scroll ----------
+    function onScroll() {
+        const y = window.scrollY;
+        if (header) header.classList.toggle('scrolled', y > 40);
+        if (mobileCta) {
+            const contact = document.getElementById('contact');
+            const nearContact = contact && contact.getBoundingClientRect().top < window.innerHeight * 0.8;
+            mobileCta.classList.toggle('show', y > window.innerHeight * 0.6 && !nearContact);
+        }
     }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
 
-    function closeMenu() {
+    // ---------- Mobile menu ----------
+    function setMenu(open) {
         if (!menuBtn || !nav) return;
-        menuBtn.classList.remove('active');
-        menuBtn.setAttribute('aria-expanded', 'false');
-        nav.classList.remove('active');
-        if (menuOverlay) menuOverlay.classList.remove('active');
-        document.body.classList.remove('menu-open');
+        menuBtn.classList.toggle('active', open);
+        menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        menuBtn.setAttribute('aria-label', open ? 'メニューを閉じる' : 'メニューを開く');
+        nav.classList.toggle('active', open);
+        if (menuOverlay) menuOverlay.classList.toggle('active', open);
+        document.body.classList.toggle('menu-open', open);
     }
-
     if (menuBtn) {
         menuBtn.setAttribute('aria-expanded', 'false');
-        menuBtn.addEventListener('click', function () {
-            const isActive = menuBtn.classList.contains('active');
-            if (isActive) {
-                closeMenu();
-            } else {
-                openMenu();
-            }
-        });
+        menuBtn.addEventListener('click', () => setMenu(!nav.classList.contains('active')));
     }
+    if (menuOverlay) menuOverlay.addEventListener('click', () => setMenu(false));
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
 
-    if (menuOverlay) {
-        menuOverlay.addEventListener('click', closeMenu);
-    }
-
-    // Close menu when pressing Escape key
-    document.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape' && nav && nav.classList.contains('active')) {
-            closeMenu();
-        }
-    });
-
-    // Close menu when a link is clicked
-    navLinks.forEach(link => {
-        link.addEventListener('click', function () {
-            closeMenu();
-        });
-    });
-
-    // Smooth Scrolling for Anchor Links (accounting for header height)
+    // ---------- Smooth scroll with header offset ----------
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
         anchor.addEventListener('click', function (e) {
-            const targetId = this.getAttribute('href');
-            if (targetId === '#') return;
-
-            const targetElement = document.querySelector(targetId);
-            if (targetElement) {
-                e.preventDefault();
-                closeMenu();
-
-                // Calculate dynamic offset based on current header height
-                const header = document.querySelector('header');
-                const headerHeight = header ? header.offsetHeight : 0;
-                const targetPosition = targetElement.getBoundingClientRect().top + window.scrollY - headerHeight;
-
-                window.scrollTo({
-                    top: targetPosition,
-                    behavior: 'smooth'
-                });
-            }
+            const id = this.getAttribute('href');
+            const target = id === '#top' ? document.body : document.querySelector(id);
+            if (!target) return;
+            e.preventDefault();
+            setMenu(false);
+            const offset = header ? header.offsetHeight : 0;
+            const top = id === '#top' ? 0 : target.getBoundingClientRect().top + window.scrollY - offset;
+            window.scrollTo({ top, behavior: 'smooth' });
         });
     });
 
-    // Intersection Observer for Fade-in Animations
-    const observerOptions = {
-        root: null,
-        rootMargin: '0px',
-        threshold: 0.1
-    };
-
-    const observer = new IntersectionObserver((entries, observer) => {
+    // ---------- Fade-in ----------
+    const io = new IntersectionObserver((entries, obs) => {
         entries.forEach(entry => {
             if (entry.isIntersecting) {
                 entry.target.classList.add('visible');
-                observer.unobserve(entry.target); // Only animate once
+                obs.unobserve(entry.target);
             }
         });
-    }, observerOptions);
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.fade-in-up').forEach(el => io.observe(el));
 
-    const animatedElements = document.querySelectorAll('.fade-in, .fade-in-up, .fade-in-left, .fade-in-right');
-    animatedElements.forEach(el => {
-        observer.observe(el);
-    });
-
-    // Form Submission Handler
-    const contactForm = document.getElementById('contactForm');
-    if (contactForm) {
-        contactForm.addEventListener('submit', function (e) {
+    // ---------- Contact form ----------
+    const form = document.getElementById('contactForm');
+    const status = document.getElementById('formStatus');
+    if (form) {
+        form.addEventListener('submit', function (e) {
             e.preventDefault();
+            const btn = form.querySelector('.btn-submit');
+            const original = btn.innerHTML;
+            btn.textContent = '送信中...';
+            btn.disabled = true;
+            status.textContent = '';
+            status.className = 'form-status';
 
-            const submitBtn = contactForm.querySelector('.btn-submit');
-            const originalBtnText = submitBtn.textContent;
-            submitBtn.textContent = '送信中...';
-            submitBtn.disabled = true;
+            const data = new FormData(form);
+            data.append('_subject', '【HPお問い合わせ】' + (data.get('件名') || ''));
+            data.append('_template', 'table');
+            data.append('_captcha', 'false');
+            data.append('_replyto', data.get('email') || '');
 
-            // Formspree endpoint
-            const formAction = 'https://formspree.io/f/xblweapk';
-
-            const formData = new FormData(contactForm);
-
-            fetch(formAction, {
-                method: 'POST',
-                body: formData,
-                headers: {
-                    'Accept': 'application/json'
-                }
-            })
-                .then(response => {
-                    if (response.ok) {
-                        // EmailJSによる自動返信メール送信（設定されている場合）
-                        if (typeof emailjs !== 'undefined' && EMAILJS_PUBLIC_KEY && EMAILJS_SERVICE_ID && EMAILJS_TEMPLATE_ID) {
-                            emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, {
-                                name: formData.get("name"),
-                                email: formData.get("email"),
-                                subject: formData.get("subject"),
-                                message: formData.get("message")
-                            }, EMAILJS_PUBLIC_KEY)
-                            .then(() => {
-                                console.log('Auto-reply sent successfully.');
-                            })
-                            .catch((err) => {
-                                console.error('Auto-reply failed to send:', err);
-                            });
-                        }
-
-                        alert('お問い合わせありがとうございます。\nメッセージが送信されました。');
-                        contactForm.reset();
+            fetch(FORM_ENDPOINT, { method: 'POST', body: data, headers: { 'Accept': 'application/json' } })
+                .then(res => res.json().then(json => ({ ok: res.ok, json })))
+                .then(({ ok, json }) => {
+                    if (ok && String(json.success) === 'true') {
+                        status.textContent = 'お問い合わせありがとうございます。送信が完了しました。';
+                        status.classList.add('ok');
+                        form.reset();
                     } else {
-                        response.json().then(data => {
-                            if (Object.hasOwn(data, 'errors')) {
-                                alert('送信エラー: ' + data.errors.map(error => error.message).join(", "));
-                            } else {
-                                alert('送信中にエラーが発生しました。もう一度お試しください。');
-                            }
-                        });
+                        throw new Error(json.message || 'send failed');
                     }
                 })
-                .catch(error => {
-                    alert('送信中にエラーが発生しました。インターネット接続を確認してください。');
+                .catch(() => {
+                    status.textContent = '送信できませんでした。時間をおいて、もう一度お試しください。';
+                    status.classList.add('err');
                 })
                 .finally(() => {
-                    submitBtn.textContent = originalBtnText;
-                    submitBtn.disabled = false;
+                    btn.innerHTML = original;
+                    btn.disabled = false;
                 });
         });
     }

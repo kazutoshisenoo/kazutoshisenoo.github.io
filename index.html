@@ -13,13 +13,17 @@
     </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>妹尾和俊一級建築士事務所</title>
+    <title>Archi Hack合同会社｜ホームインスペクション・建設PM/CM・設計</title>
+    <meta name="description" content="Archi Hack合同会社は、施主側の経験を持つ一級建築士チームが、ホームインスペクション・建設PM/CM・設計で、建てる人・買う人を支える会社です。">
+    <meta property="og:title" content="Archi Hack合同会社">
+    <meta property="og:description" content="建築の「当たり前」を、施主の側から変えていく。ホームインスペクション・建設PM/CM・設計">
+    <meta property="og:image" content="hero_archihack.jpg">
     <link rel="stylesheet" href="style.css">
     <link rel="icon" href="favicon.jpg" type="image/jpeg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=Shippori+Mincho:wght@400;500;600&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@300;400;500;700&display=swap"
         rel="stylesheet">
     <meta name="google-site-verification" content="PvO5D9vMihU0HeC77SjV42ODoYvHpuzPZvyLnrJweLI" />
 </head>
@@ -27,7 +31,15 @@
 <body>
     <header id="header">
         <div class="header-container">
-            <h1><a href="#"><img src="rogo.jpg" alt="妹尾和俊一級建築士事務所 ロゴ"></a></h1>
+            <h1 class="logo">
+                <a href="#top" aria-label="Archi Hack トップへ">
+                    <img src="archihack_mark.png" alt="" class="logo-mark">
+                    <span class="logo-text">
+                        <span class="logo-name">ARCHI HACK</span>
+                        <span class="logo-sub">Archi Hack LLC</span>
+                    </span>
+                </a>
+            </h1>
             <button class="mobile-menu-btn" aria-label="メニューを開く">
                 <span></span>
                 <span></span>
@@ -35,9 +47,11 @@
             </button>
             <nav id="nav">
                 <ul>
+                    <li><a href="#concept">コンセプト</a></li>
                     <li><a href="#services">事業内容</a></li>
-                    <li><a href="#about">事務所概要</a></li>
-                    <li><a href="#message">代表者メッセージ</a></li>
+                    <li><a href="#strength">強み</a></li>
+                    <li><a href="#message">代表メッセージ</a></li>
+                    <li><a href="#company">会社概要</a></li>
                     <li><a href="#contact" class="btn-nav">お問い合わせ</a></li>
                 </ul>
             </nav>
@@ -45,221 +59,295 @@
         </div>
     </header>
 
-    <main>
+    <main id="top">
+        <!-- HERO -->
         <section class="hero">
-            <div class="hero-overlay"></div>
-            <div class="hero-content fade-in-up">
-                <h2>安心と信頼の<br>一級建築士事務所</h2>
-                <p>技術だけではない、<br class="sp-only">あなたに寄り添うパートナー</p>
-                <a href="#contact" class="btn-hero">ご相談はこちら</a>
+            <div class="hero-bg" aria-hidden="true"></div>
+            <div class="hero-content">
+                <p class="hero-eyebrow fade-in-up">ARCHITECTURE <span class="x">×</span> HACK</p>
+                <h2 class="hero-title fade-in-up delay-100">建築の<br class="sp-only">「当たり前」を、<br>施主の側から<br class="sp-only">変えていく。</h2>
+                <p class="hero-lead fade-in-up delay-200">施主として数多くの建築に携わった一級建築士が、<br class="pc-only">建てる人・買う人の立場からプロジェクトを支えます。</p>
+                <div class="hero-actions fade-in-up delay-300">
+                    <a href="#contact" class="btn btn-primary">ご相談はこちら<span class="arrow">→</span></a>
+                    <a href="#services" class="btn btn-ghost">事業内容を見る</a>
+                </div>
             </div>
+            <a href="#concept" class="hero-scroll" aria-label="下へスクロール"><span>SCROLL</span></a>
         </section>
 
-        <section id="services" class="services section-padding">
-            <div class="container">
-                <h2 class="section-title fade-in">事業内容</h2>
-                <div class="service-cards">
-                    <div class="card fade-in-up delay-100">
-                        <div class="card-image-wrapper">
-                            <img src="inspection_top.jpg" alt="ホームインスペクション" class="card-image">
-                        </div>
-                        <div class="card-content">
-                            <h3>ホームインスペクション事業</h3>
-                            <p>専門家が住宅の健康状態を診断。安心して暮らせる住まいをサポートします。</p>
-                            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
-                                <a href="https://inspection-partners.com/" target="_blank" class="btn-text">詳しく見る <span class="arrow">→</span></a>
-                                <a href="https://www.instagram.com/kazutoshi_senoo/" target="_blank" class="btn-text" style="color: #E1306C;">
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
-                                    Instagram
-                                </a>
-                            </div>
-                        </div>
+        <!-- CONCEPT -->
+        <section id="concept" class="concept section-padding">
+            <div class="container concept-grid">
+                <div class="section-head fade-in-up">
+                    <p class="section-label"><span class="num">01</span>CONCEPT</p>
+                    <h2 class="section-title">社名に込めた想い</h2>
+                </div>
+                <div class="concept-body fade-in-up delay-100">
+                    <div class="concept-formula" aria-label="Architecture と Hack を組み合わせた造語">
+                        <span class="word">Architecture</span>
+                        <span class="op">×</span>
+                        <span class="word">Hack</span>
+                        <span class="op">=</span>
+                        <span class="word word-accent">Archi Hack</span>
                     </div>
-                    <div class="card fade-in-up delay-200">
-                        <div class="card-image-wrapper">
-                            <img src="design.jpg" alt="設計事業" class="card-image">
-                        </div>
-                        <div class="card-content">
-                            <h3>設計事業</h3>
-                            <p>個人住宅から商業施設まで、お客様の夢を叶えるオーダーメイドの建築設計。</p>
-                            <a href="#contact" class="btn-text">無料で問い合わせをする <span class="arrow">→</span></a>
-                        </div>
-                    </div>
-                    <div class="card fade-in-up delay-300">
-                        <div class="card-image-wrapper">
-                            <img src="seismic_diagnosis.png" alt="耐震診断事業" class="card-image">
-                        </div>
-                        <div class="card-content">
-                            <h3>耐震診断事業</h3>
-                            <p>安心・安全の住まいづくりのための一歩として、専門家が耐震診断を行います。</p>
-                            <a href="#contact" class="btn-text">無料で問い合わせをする <span class="arrow">→</span></a>
-                        </div>
-                    </div>
-                    <div class="card fade-in-up delay-300">
-                        <div class="card-image-wrapper">
-                            <img src="katuyo.jpg" alt="不動産活用コンサル事業" class="card-image">
-                        </div>
-                        <div class="card-content">
-                            <h3>不動産活用コンサルティング事業</h3>
-                            <p>不動産ディベロッパーと一級建築士の知見を活かして、あなたの不動産活用をサポートします。</p>
-                            <a href="#contact" class="btn-text">無料で問い合わせをする <span class="arrow">→</span></a>
-                        </div>
-                    </div>
-                    <div class="card fade-in-up delay-400">
-                        <div class="card-image-wrapper">
-                            <img src="mtg.jpg" alt="建設PM/CM事業" class="card-image">
-                        </div>
-                        <div class="card-content">
-                            <h3>建設PM/CM事業</h3>
-                            <p>元大手不動産ディベロッパーが、プロジェクトの企画から設計・施工までをトータルマネジメントします。</p>
-                            <a href="https://kazutoshisenoo.github.io/PM/" target="_blank" class="btn-text">詳しく見る <span
-                                    class="arrow">→</span></a>
-                        </div>
-                    </div>
-                    <div class="card fade-in-up delay-400">
-                        <div class="card-image-wrapper">
-                            <img src="business_consulting.png" alt="ビジネスコンサルティング事業" class="card-image">
-                        </div>
-                        <div class="card-content">
-                            <h3>ビジネスコンサルティング事業</h3>
-                            <p>当事務所が積み上げてきた知見をもとに、あなたのインスペクションビジネスをコンサルティングをします。</p>
-                            <a href="#contact" class="btn-text">無料で問い合わせをする <span class="arrow">→</span></a>
-                        </div>
-                    </div>
-                    <div class="card fade-in-up delay-400">
-                        <div class="card-image-wrapper">
-                            <img src="estimate_assessment.jpg" alt="改修特化型見積りコンサルティング事業" class="card-image">
-                        </div>
-                        <div class="card-content">
-                            <h3>改修特化型見積りコンサルティング事業</h3>
-                            <p>発注経験の豊富な一級建築士が、工事見積りの査定から交渉まで代行します。</p>
-                            <a href="https://kazutoshisenoo.github.io/assessment/" target="_blank" class="btn-text">詳しく見る <span class="arrow">→</span></a>
-                        </div>
-                    </div>
+                    <p class="concept-lead">建築業界の既存の仕組みや常識を、<br class="pc-only">新しい発想で変えていく。</p>
+                    <p>「Archi Hack（アーキハック）」は、建築を意味する <strong>Architecture</strong> と、仕組みを読み解き、より良く組み替える <strong>Hack</strong> を組み合わせた名前です。</p>
+                    <p>建築の世界には、専門用語や慣習の壁があり、発注する側・購入する側の方が不安や疑問を抱えたまま判断を迫られる場面が少なくありません。私たちは施主側として建築に携わってきた経験を活かし、その「当たり前」を、建てる人・買う人にとって本当にわかりやすく、納得できるものへと変えていきます。</p>
                 </div>
             </div>
         </section>
 
-        <section id="about" class="about section-padding bg-gray">
+        <!-- SERVICES -->
+        <section id="services" class="services section-padding bg-tint">
             <div class="container">
-                <h2 class="section-title fade-in">事務所概要</h2>
-                <div class="about-content fade-in-up">
-                    <dl class="about-list">
-                        <div class="about-item">
-                            <dt>名称</dt>
-                            <dd>妹尾和俊一級建築士事務所<br><span class="sub-text">（東京都知事登録　第66412号）</span></dd>
-                        </div>
-                        <div class="about-item">
-                            <dt>代表</dt>
-                            <dd>妹尾和俊<br><span class="sub-text">（一級建築士、管理建築士）</span></dd>
-                        </div>
-                        <div class="about-item">
-                            <dt>所在地</dt>
-                            <dd>東京都港区南青山3-1-36青山丸竹ビル6F</dd>
-                        </div>
-                        <div class="about-item">
-                            <dt>連絡先</dt>
-                            <dd>
-                                <a href="tel:050-8893-6091" class="about-tel-link">
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
-                                    050-8893-6091
-                                </a>
-                            </dd>
-                        </div>
-                        <div class="about-item">
-                            <dt>所属人数</dt>
-                            <dd>一級建築士 １０名<br><span class="sub-text">（学歴：京都大学、大阪大学大学院、東京工業大学、東京工業大学大学院、千葉大学大学院、明治大学、法政大学、立命館大学、京都工芸繊維大学　他）</span></dd>
-                        </div>
-                        <div class="about-item">
-                            <dt>対象範囲</dt>
-                            <dd>関東・関西を中心とした全国</dd>
-                        </div>
-                    </dl>
+                <div class="section-head center fade-in-up">
+                    <p class="section-label"><span class="num">02</span>SERVICE</p>
+                    <h2 class="section-title">事業内容</h2>
+                    <p class="section-desc">施主側としての経験から、お客様の役に立てる3つの事業に取り組んでいます。</p>
                 </div>
-            </div>
-        </section>
 
-        <section id="message" class="message section-padding">
-            <div class="container">
-                <h2 class="section-title fade-in">代表者メッセージ</h2>
-                <div class="message-container">
-                    <div class="profile-image-area fade-in-right">
-                        <img src="DSC00239.JPG" alt="代表者 妹尾和俊" class="profile-pic">
+                <article class="service fade-in-up">
+                    <div class="service-media">
+                        <img src="inspection_interior.jpg" alt="明るい新築住宅の階段と吹き抜け" style="object-position: center 55%;">
+                        <span class="service-no">01</span>
                     </div>
-                    <div class="message-content-area fade-in-left">
-                        <h3>代表 妹尾 和俊</h3>
-                        <ul class="profile-career-list">
-                            <li>広島県出身 / 大阪大学大学院卒</li>
-                            <li>東急㈱で施主として渋谷再開発、新路線計画、木造建築、リフォームまで幅広く担当</li>
-                            <li>一級建築士 / 投資家 / 東急㈱渋谷開発事業部テクニカルアドバイザー</li>
-                            <li>趣味：サーフィン、バイク、ワイン、旅行、ジム、サウナなど / 大の犬好き</li>
+                    <div class="service-body">
+                        <p class="service-en">HOME INSPECTION</p>
+                        <h3>ホームインスペクション事業</h3>
+                        <p class="service-brand">ブランド名：インスペクション＆パートナーズ</p>
+                        <p>一級建築士が第三者の立場で住まいの状態を調べ、わかりやすい報告書でお伝えします。特に<strong>新築住宅</strong>に強みがあり、建築中の施工チェックから引渡し前の最終確認まで、見えなくなる部分も含めてしっかり確認。安心して新しい住まいを迎えられるようサポートします。</p>
+                        <ul class="service-list">
+                            <li>新築住宅の引渡し前検査（内覧会同行）</li>
+                            <li>施工中検査（基礎配筋・構造金物・防水・断熱など）</li>
                         </ul>
-                        <div class="message-body">
-                            <p>私が前職で痛感したのは、<br class="pc-only">「建築士事務所が技術の話ばかりで、<br class="pc-only">ほとんど施主のサポートをしてくれない」<br class="pc-only">ということでした。</p>
-                            <p>これでは一般の初心者の方は、<br class="pc-only">疑問や不安、もどかしい気持ちでいっぱいなのではないか。</p>
-                            <p>一級建築士としての経験を活かし、<br class="pc-only">技術だけじゃなくて、本当の意味で施主様をサポートできないか。</p>
-                            <p>そのような思いから、この事務所を立ち上げました。</p>
-                            <p>当事務所に所属するのは全員が経験豊富な一級建築士です。</p>
-                            <p>技術はもちろんですが、<br class="pc-only">何よりもお客様の気持ちに寄り添ってサポートをすることを<br class="pc-only">強みにしています。</p>
-                            <p>不安や疑問がたくさんで、どこから手をつけていいかもわからない、<br class="pc-only">そんなお客様の夢を実現する力になれたら非常に嬉しいです。</p>
+                        <div class="service-links">
+                            <a href="https://inspection-partners.com/" target="_blank" rel="noopener" class="btn btn-primary">詳しく見る<span class="arrow">→</span></a>
+                            <a href="https://www.instagram.com/kazutoshi_senoo/" target="_blank" rel="noopener" class="link-insta">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+                                Instagram
+                            </a>
                         </div>
+                    </div>
+                </article>
+
+                <article class="service reverse fade-in-up">
+                    <div class="service-media">
+                        <img src="mtg.jpg" alt="建設プロジェクトの打ち合わせ">
+                        <span class="service-no">02</span>
+                    </div>
+                    <div class="service-body">
+                        <p class="service-en">PROJECT / CONSTRUCTION MANAGEMENT</p>
+                        <h3>建設PM/CM事業</h3>
+                        <p>大手不動産ディベロッパーで施主として開発に携わった経験をもとに、発注者の立場でプロジェクトの企画から設計・施工までをマネジメントします。専門家がいない発注者に代わって、品質・コスト・スケジュールを守ります。</p>
+                        <ul class="service-list">
+                            <li>事業企画・基本計画の立案支援</li>
+                            <li>設計者・施工者の選定、発注方式の検討</li>
+                            <li>見積りの査定・コスト管理・価格交渉</li>
+                            <li>工程・品質の管理、竣工までの立会い</li>
+                        </ul>
+                        <div class="service-links">
+                            <a href="https://kazutoshisenoo.github.io/PM/" target="_blank" rel="noopener" class="btn btn-primary">詳しく見る<span class="arrow">→</span></a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="service fade-in-up">
+                    <div class="service-media">
+                        <img src="design.jpg" alt="設計図面と打ち合わせ">
+                        <span class="service-no">03</span>
+                    </div>
+                    <div class="service-body">
+                        <p class="service-en">ARCHITECTURAL DESIGN</p>
+                        <h3>設計事業</h3>
+                        <p>個人住宅から店舗・収益物件まで、お客様の想いをかたちにするオーダーメイドの建築設計を行います。施主側で数多くの建築に携わってきた経験から、使いやすさやコスト、将来の価値まで見据えてご提案します。</p>
+                        <ul class="service-list">
+                            <li>注文住宅・リノベーションの設計</li>
+                            <li>店舗・収益物件などの設計</li>
+                            <li>確認申請・工事監理</li>
+                        </ul>
+                        <div class="service-links">
+                            <a href="#contact" class="btn btn-primary">ご相談はこちら<span class="arrow">→</span></a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- STRENGTH -->
+        <section id="strength" class="strength section-padding">
+            <div class="container">
+                <div class="section-head center fade-in-up">
+                    <p class="section-label"><span class="num">03</span>STRENGTH</p>
+                    <h2 class="section-title">Archi Hackの強み</h2>
+                </div>
+                <div class="strength-grid">
+                    <div class="strength-card fade-in-up delay-100">
+                        <span class="strength-no">01</span>
+                        <h3>施主側を知る建築士</h3>
+                        <p>代表は東急㈱で施主として渋谷再開発から木造建築、リフォームまで担当。発注する側の悩みや判断の難しさを、身をもって知っています。</p>
+                    </div>
+                    <div class="strength-card fade-in-up delay-200">
+                        <span class="strength-no">02</span>
+                        <h3>優秀な一級建築士だけのチーム</h3>
+                        <p>所属するのは経験豊富な一級建築士11名。技術的な裏付けのある判断を、専門用語に頼らずわかりやすくお伝えします。</p>
+                    </div>
+                    <div class="strength-card fade-in-up delay-300">
+                        <span class="strength-no">03</span>
+                        <h3>関東・関西を中心に全国対応</h3>
+                        <p>首都圏・関西圏を中心に、全国の案件に対応しています。遠方の物件やプロジェクトもお気軽にご相談ください。</p>
                     </div>
                 </div>
             </div>
         </section>
 
-        <section id="contact" class="contact section-padding bg-dark text-white">
+        <!-- MESSAGE -->
+        <section id="message" class="message section-padding bg-tint">
             <div class="container">
-                <div class="contact-wrapper fade-in-up">
-                    <h2 class="section-title text-white">お問い合わせ</h2>
-                    <p class="contact-desc">ご相談、ご依頼はこちらのフォームからお気軽にご連絡ください。</p>
-                    <div class="form-container">
-                        <form id="contactForm" class="custom-form">
-                            <div class="form-group">
-                                <label for="name">お名前 <span class="required">必須</span></label>
-                                <input type="text" id="name" name="name" required placeholder="山田 太郎">
-                            </div>
-                            <div class="form-group">
-                                <label for="email">メールアドレス <span class="required">必須</span></label>
-                                <input type="email" id="email" name="email" required placeholder="example@email.com">
-                            </div>
-                            <div class="form-group">
-                                <label for="subject">件名 <span class="required">必須</span></label>
-                                <input type="text" id="subject" name="subject" required placeholder="ご相談内容について">
-                            </div>
-                            <div class="form-group">
-                                <label for="message">お問い合わせ内容 <span class="required">必須</span></label>
-                                <textarea id="message" name="message" rows="6" required
-                                    placeholder="お問い合わせ内容をご記入ください"></textarea>
-                            </div>
-                            <button type="submit" class="btn-submit">送信する</button>
-                        </form>
+                <div class="section-head fade-in-up">
+                    <p class="section-label"><span class="num">04</span>MESSAGE</p>
+                    <h2 class="section-title">代表メッセージ</h2>
+                </div>
+                <div class="message-grid">
+                    <div class="message-photo fade-in-up">
+                        <img src="DSC00239.JPG" alt="代表 妹尾和俊">
+                        <div class="message-name">
+                            <span class="role">代表社員 / 一級建築士</span>
+                            <span class="name">妹尾 和俊</span>
+                            <span class="name-en">KAZUTOSHI SENOO</span>
+                        </div>
+                    </div>
+                    <div class="message-body fade-in-up delay-100">
+                        <p class="message-catch">技術だけでなく、<br>本当の意味で施主を支えたい。</p>
+                        <p>私が前職で痛感したのは、「建築士事務所が技術の話ばかりで、ほとんど施主のサポートをしてくれない」ということでした。</p>
+                        <p>これでは一般の方は、疑問や不安、もどかしい気持ちでいっぱいなのではないか。一級建築士としての経験を活かし、技術だけでなく、本当の意味で施主様をサポートできないか。そのような思いから、Archi Hackを立ち上げました。</p>
+                        <p>Archi Hackに所属するのは、全員が経験豊富な一級建築士です。技術はもちろん、何よりもお客様の気持ちに寄り添ってサポートすることを強みにしています。</p>
+                        <p>不安や疑問がたくさんで、どこから手をつけていいかもわからない。そんなお客様の力になれたら、これほど嬉しいことはありません。</p>
+                        <ul class="career">
+                            <li>広島県出身 / 大阪大学大学院 修了</li>
+                            <li>東急㈱で施主として渋谷再開発、新路線計画、木造建築、リフォームまで幅広く担当</li>
+                            <li>一級建築士 / 投資家 / 東急㈱渋谷開発事業部 テクニカルアドバイザー</li>
+                            <li>趣味：サーフィン、バイク、ワイン、旅行、ジム、サウナ / 大の犬好き</li>
+                        </ul>
                     </div>
                 </div>
+            </div>
+        </section>
+
+        <!-- COMPANY -->
+        <section id="company" class="company section-padding">
+            <div class="container">
+                <div class="section-head center fade-in-up">
+                    <p class="section-label"><span class="num">05</span>COMPANY</p>
+                    <h2 class="section-title">会社概要</h2>
+                </div>
+                <dl class="company-table fade-in-up">
+                    <div class="row">
+                        <dt>会社名</dt>
+                        <dd>Archi Hack合同会社</dd>
+                    </div>
+                    <div class="row">
+                        <dt>建築士事務所</dt>
+                        <dd>Archi Hack合同会社一級建築士事務所</dd>
+                    </div>
+                    <div class="row">
+                        <dt>代表</dt>
+                        <dd>妹尾 和俊<span class="sub">（一級建築士、管理建築士）</span></dd>
+                    </div>
+                    <div class="row">
+                        <dt>所在地</dt>
+                        <dd>東京都港区南青山三丁目1番36号 青山丸竹ビル6F</dd>
+                    </div>
+                    <div class="row">
+                        <dt>事業内容</dt>
+                        <dd>ホームインスペクション事業（インスペクション＆パートナーズ）<br>建設PM/CM事業<br>設計事業</dd>
+                    </div>
+                    <div class="row">
+                        <dt>所属建築士</dt>
+                        <dd>一級建築士 11名<span class="sub">（学歴：京都大学、大阪大学大学院、東京工業大学、東京工業大学大学院、千葉大学大学院、明治大学、法政大学、立命館大学、京都工芸繊維大学 ほか）</span></dd>
+                    </div>
+                    <div class="row">
+                        <dt>対応エリア</dt>
+                        <dd>関東・関西を中心とした全国</dd>
+                    </div>
+                </dl>
+            </div>
+        </section>
+
+        <!-- CONTACT -->
+        <section id="contact" class="contact section-padding">
+            <div class="contact-bg" aria-hidden="true"></div>
+            <div class="container contact-inner">
+                <div class="section-head center fade-in-up">
+                    <p class="section-label light"><span class="num">06</span>CONTACT</p>
+                    <h2 class="section-title">お問い合わせ</h2>
+                    <p class="section-desc">ご相談・ご依頼は、こちらのフォームからお気軽にご連絡ください。<br class="pc-only">担当者より折り返しご連絡いたします。</p>
+                </div>
+                <form id="contactForm" class="contact-form fade-in-up">
+                    <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+                    <div class="form-row two">
+                        <div class="form-group">
+                            <label for="name">お名前 <span class="required">必須</span></label>
+                            <input type="text" id="name" name="お名前" required placeholder="山田 太郎">
+                        </div>
+                        <div class="form-group">
+                            <label for="email">メールアドレス <span class="required">必須</span></label>
+                            <input type="email" id="email" name="email" required placeholder="example@email.com">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="category">ご相談の種類 <span class="required">必須</span></label>
+                        <select id="category" name="ご相談の種類" required>
+                            <option value="">選択してください</option>
+                            <option>ホームインスペクション（住宅診断・引渡し前検査など）</option>
+                            <option>建設PM/CM</option>
+                            <option>設計</option>
+                            <option>その他</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="subject">件名 <span class="required">必須</span></label>
+                        <input type="text" id="subject" name="件名" required placeholder="ご相談内容について">
+                    </div>
+                    <div class="form-group">
+                        <label for="message">お問い合わせ内容 <span class="required">必須</span></label>
+                        <textarea id="message" name="お問い合わせ内容" rows="6" required placeholder="お問い合わせ内容をご記入ください"></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-submit">送信する<span class="arrow">→</span></button>
+                    <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+                </form>
             </div>
         </section>
     </main>
 
-    <footer>
-        <div class="container">
-            <div class="footer-links">
-                <a href="https://sk-architect.net/privacy-policy/" target="_blank">プライバシーポリシー</a>
-                <span class="separator">|</span>
-                <a href="https://sk-architect.net/%e7%89%b9%e5%ae%9a%e5%95%86%e5%8f%96%e5%bc%95%e6%b3%95%e3%81%ab%e5%9f%ba%e3%81%a5%e3%81%8f%e8%a1%a8%e7%a4%ba/" target="_blank">特定商取引法に基づく表示</a>
+    <footer class="footer">
+        <div class="container footer-inner">
+            <div class="footer-brand">
+                <img src="archihack_mark_white.png" alt="" class="footer-mark">
+                <div>
+                    <p class="footer-name">ARCHI HACK</p>
+                    <p class="footer-company">Archi Hack合同会社</p>
+                    <p class="footer-address">東京都港区南青山三丁目1番36号 青山丸竹ビル6F</p>
+                </div>
             </div>
-            <p>&copy; 2025 妹尾和俊一級建築士事務所. All Rights Reserved.</p>
+            <nav class="footer-nav" aria-label="フッターメニュー">
+                <a href="#services">事業内容</a>
+                <a href="#company">会社概要</a>
+                <a href="#contact">お問い合わせ</a>
+                <a href="privacy.html" target="_blank" rel="noopener">プライバシーポリシー</a>
+                <a href="tokushoho.html" target="_blank" rel="noopener">特定商取引法に基づく表示</a>
+            </nav>
         </div>
+        <p class="copyright">&copy; 2026 Archi Hack LLC. All Rights Reserved.</p>
     </footer>
 
     <!-- スマホ専用 固定フッターCTAバー -->
     <div class="mobile-fixed-cta" id="mobileFixedCta">
-        <a href="#contact" class="fixed-cta-btn cta-contact">
-            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+        <a href="#contact" class="fixed-cta-btn">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
             <span>お問い合わせ・ご相談はこちら</span>
         </a>
     </div>
 
-    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
     <script src="script.js"></script>
 </body>
 
