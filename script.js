@@ -1,9 +1,9 @@
 // ==========================================
 // Archi Hack - script
-// お問い合わせは FormSubmit 経由で k.senoo@archihack.jp に届く
-// （初回送信時に FormSubmit から確認メールが届くので、リンクを押して有効化する）
+// お問い合わせは Google Apps Script（事務所HP\form-gas\Code.gs）経由で
+// k.senoo@archihack.jp / home@ / office@inspection-partners.com に届く
 // ==========================================
-const FORM_ENDPOINT = 'https://formsubmit.co/ajax/k.senoo@archihack.jp';
+const FORM_ENDPOINT = 'https://script.google.com/macros/s/AKfycby3M6aoS7_IVt6oaAoTwAf03PEIgFKipVQKPSuH_DGh2MN23xZgYR7EYn2gU9A20CsG/exec';
 
 document.addEventListener('DOMContentLoaded', function () {
     const header = document.getElementById('header');
@@ -80,13 +80,10 @@ document.addEventListener('DOMContentLoaded', function () {
             status.textContent = '';
             status.className = 'form-status';
 
-            const data = new FormData(form);
-            data.append('_subject', '【HPお問い合わせ】' + (data.get('件名') || ''));
-            data.append('_template', 'table');
-            data.append('_captcha', 'false');
-            data.append('_replyto', data.get('email') || '');
+            // URLSearchParams で送ると、Apps Script 側でそのまま e.parameter で受け取れる
+            const data = new URLSearchParams(new FormData(form));
 
-            fetch(FORM_ENDPOINT, { method: 'POST', body: data, headers: { 'Accept': 'application/json' } })
+            fetch(FORM_ENDPOINT, { method: 'POST', body: data })
                 .then(res => res.json().then(json => ({ ok: res.ok, json })))
                 .then(({ ok, json }) => {
                     if (ok && String(json.success) === 'true') {
