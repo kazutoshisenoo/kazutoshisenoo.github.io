@@ -7,6 +7,7 @@
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
+      try{var q=location.search;if(/[?&]internal=on/.test(q))localStorage.setItem('ins_internal','1');if(/[?&]internal=off/.test(q))localStorage.removeItem('ins_internal');if(localStorage.getItem('ins_internal')==='1')gtag('set',{traffic_type:'internal'});}catch(e){} // 社内の閲覧の印（?internal=on。2026-12-14）
       gtag('js', new Date());
 
       gtag('config', 'G-YJ6QF2CSTB');
