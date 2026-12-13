@@ -100,6 +100,9 @@ document.addEventListener('DOMContentLoaded', function () {
                     if (ok && String(json.success) === 'true') {
                         status.textContent = 'お問い合わせありがとうございます。送信が完了しました。';
                         status.classList.add('ok');
+                        if (typeof gtag === 'function') {
+                            gtag('event', 'generate_lead', { method: 'hp_form' });
+                        }
                         form.reset();
                     } else {
                         throw new Error(json.message || 'send failed');
