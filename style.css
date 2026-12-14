@@ -446,6 +446,9 @@ header nav a:not(.btn-nav):hover::after { transform: scaleX(1); transform-origin
 .message-name .role { font-size: .78rem; color: var(--steel-light); letter-spacing: .1em; }
 .message-name .name { font-size: 1.45rem; font-weight: 700; letter-spacing: .2em; }
 .message-name .name-en { font-family: var(--font-en); font-size: .7rem; letter-spacing: .3em; color: var(--gold-light); }
+.message-links { display: flex; gap: 22px; margin: 16px 0 0 32px; }
+.link-note:hover { color: #41c9b4; }
+.link-substack:hover { color: #ff6719; }
 
 .message-catch { font-size: clamp(1.3rem, 2.2vw, 1.7rem); font-weight: 700; line-height: 1.7; color: var(--navy); margin-bottom: 26px; }
 .message-body > p:not(.message-catch), .message-more > p { color: #3a4553; margin-bottom: 16px; }
