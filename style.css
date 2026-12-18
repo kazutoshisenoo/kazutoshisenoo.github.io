@@ -697,3 +697,15 @@ header nav a:not(.btn-nav):hover::after { transform: scaleX(1); transform-origin
     .legal-table dt { padding: 12px 14px; }
     .legal-table dd { padding: 12px 14px 18px; }
 }
+
+/* NEWS（お知らせ1行） */
+.news { background: var(--tint); border-bottom: 1px solid var(--line); }
+.news-inner { display: flex; align-items: baseline; gap: 20px; padding-top: 18px; padding-bottom: 18px; }
+.news-label { margin: 0; font-size: .78rem; font-weight: 700; letter-spacing: .14em; color: var(--gold); flex: 0 0 auto; }
+.news-item { margin: 0; font-size: .92rem; line-height: 1.7; }
+.news-item time { color: var(--muted); margin-right: 14px; }
+.news-item a { color: var(--navy); text-decoration: underline; text-decoration-color: var(--gold-light); text-underline-offset: 3px; }
+@media (max-width: 960px) {
+    .news-inner { flex-direction: column; gap: 4px; padding-top: 14px; padding-bottom: 14px; }
+    .news-item { font-size: .86rem; }
+}
